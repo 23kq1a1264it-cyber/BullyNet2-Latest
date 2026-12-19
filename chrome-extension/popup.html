@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BullyNet 2.0</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">B</div>
+
+            <div>
+                <h1>BullyNet <span>2.0</span></h1>
+                <p>AI Cyberbullying Protection</p>
+            </div>
+
+            <div class="status">
+                <span class="status-dot" id="monitoringDot"></span>
+                <span id="monitoringBadge">OFF</span>
+            </div>
+        </header>
+
+        <!-- LOGIN SECTION -->
+        <section class="login-section" id="loginSection">
+            <h3>Connect Your Account</h3>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username or Email"
+                autocomplete="username"
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                autocomplete="current-password"
+            >
+
+            <button id="loginBtn">Login to BullyNet</button>
+
+            <p id="loginStatus" role="status"></p>
+        </section>
+
+        <!-- ACCOUNT SECTION -->
+        <section class="account-section hidden" id="accountSection">
+            <p>Connected Account</p>
+
+            <div class="account-info">
+                <span id="userName">BullyNet User</span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </section>
+
+        <section class="monitoring hidden" id="monitoringSection">
+            <h2>Automatic monitoring</h2>
+            <p>
+                When enabled, BullyNet scans relevant visible message text on
+                WhatsApp Web, Instagram, and Telegram Web. Text is sent to the
+                authenticated Flask preview API for analysis and is not saved
+                to analysis history by that endpoint. The scanner reads
+                message text elements only, not page form fields, passwords,
+                cookies, or saved site credentials; common credential/code
+                phrases are skipped.
+            </p>
+            <label class="consent">
+                <input type="checkbox" id="monitoringConsent">
+                <span>
+                    I understand that relevant visible message text is sent to
+                    the BullyNet API while monitoring is on.
+                </span>
+            </label>
+            <button id="monitoringToggle" disabled>Enable monitoring</button>
+            <p id="monitoringStatus" role="status"></p>
+        </section>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h2>Stay Safe Online</h2>
+
+            <p>
+                Protect yourself from harmful online messages
+                with AI-powered detection.
+            </p>
+        </section>
+
+        <!-- MESSAGE ANALYZER -->
+        <section class="analyzer">
+
+            <label for="message">MESSAGE ANALYZER</label>
+
+            <textarea
+                id="message"
+                placeholder="Paste a comment or message here..."
+                maxlength="5000"
+            ></textarea>
+
+            <div class="counter">
+                <span id="charCount">0</span>/5000 characters
+            </div>
+
+            <button id="analyzeBtn">
+                <span id="btnText">Analyze Message</span>
+            </button>
+
+            <p id="analysisStatus" role="status"></p>
+
+        </section>
+
+        <!-- ANALYSIS RESULT -->
+        <section id="result" class="result hidden">
+
+            <h3>AI Analysis Result</h3>
+
+            <div class="result-item">
+                <span>Detection Category</span>
+                <strong id="detectionCategory">-</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Risk Level</span>
+                <strong id="riskLevel">-</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Risk Score</span>
+                <strong id="riskScore">-</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Confidence Score</span>
+                <strong id="confidenceScore">-</strong>
+            </div>
+
+            <div class="explanation-box">
+                <h4>AI Explanation</h4>
+                <p id="explanation">
+                    Analysis explanation will appear here.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Powered by BullyNet AI Engine</p>
+            <p>© 2026 BullyNet 2.0</p>
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
